@@ -7,7 +7,7 @@ class Producto(models.Model):
     descripcion = models.TextField()
     precio = models.DecimalField(max_digits=10, decimal_places=2)
     stock = models.IntegerField(default=0)
-    categoria = models.CharField(max_length=100)
+    categoria = models.ForeignKey('categorias.Categoria', on_delete=models.CASCADE)
     fecha_creacion = models.DateTimeField(auto_now_add=True)
     activo = models.BooleanField(default=True)
     
